@@ -30,13 +30,13 @@ export async function sjekkEksistensOgTilgang({
   if (skalBrukeMockdata) {
     const mockedResponse = await getMockedResponseByFødselsnummer(ident);
     if (!mockedResponse) {
-      logger.error(`Fant ingen mocket match på fødselsnummer ${ident}`);
+      logger.error("Fant ingen mocket match på fødselsnummer");
       return {
         tilgang: "IKKE_FUNNET",
         harUtvidetTilgang: false,
       };
     }
-    logger.info(`Fant mocket match på fødselsnummer ${ident}`);
+    logger.info("Fant mocket match på fødselsnummer");
     return mockedResponse.tilgang;
   }
 
