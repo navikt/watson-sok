@@ -23,7 +23,7 @@ jobs:
       - name: Sjekk ut kode
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # ratchet:actions/checkout@v4
       - name: Deploy unleash api-token til ${{ github.event.inputs.environment }}
-        uses: nais/deploy/actions/deploy@961addd1e4d4211f1a7333ada5fde85f7c9aa5b7 # ratchet:nais/deploy/actions/deploy@v2
+        uses: nais/deploy/actions/deploy@c9daf8cb60fe658773964ad6d548d92d441705c7 # ratchet:nais/deploy/actions/deploy@v2
         env:
           CLUSTER: ${{ github.event.inputs.environment == 'prod' && 'prod-gcp' || 'dev-gcp' }}
           RESOURCE: .nais/unleash-api-token.yaml
