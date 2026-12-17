@@ -19,6 +19,22 @@ type HentInnloggetBrukerArgs = {
   request: Request;
 };
 /**
+ * Returnerer NAVident fra det validerte tokenet uten kall mot backend,
+ * eller redirecter brukeren til innlogging
+ */
+export async function hentNavIdent(request: Request): Promise<string> {
+  if (skalBrukeMockdata) {
+    return "S133337";
+  }
+  const parseResult = parseAzureUserToken(await getValidToken(request));
+  if (!parseResult.ok) {
+    logger.error("Token parse resultat ikke ok", { error: parseResult.error });
+    throw redirect(`/oauth2/login`);
+  }
+  return parseResult.NAVident;
+}
+
+/**
  * Returnerer den innloggede brukeren, eller redirecter brukeren til innlogging
  */
 export async function hentInnloggetBruker({
