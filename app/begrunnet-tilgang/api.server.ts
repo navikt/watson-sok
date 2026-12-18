@@ -34,12 +34,10 @@ export async function loggBegrunnetTilgang({
     );
 
     if (response.ok) {
-      logger.info(
-        `Begrunnet tilgang logget for oppslag på bruker med ident ${ident.substring(0, 6)} *****.`,
-      );
+      logger.info("Begrunnet tilgang logget for oppslag på bruker.");
     } else {
       throw new Error(
-        `Kunne ikke loggføre begrunnelse for begrunnet tilgang til bruker med ident ${ident.substring(0, 6)} *****. Status: ${response.status} – ${await response.text()}`,
+        `Kunne ikke loggføre begrunnelse for begrunnet tilgang. Status: ${response.status} – ${await response.text()}`,
       );
     }
   } catch (error) {

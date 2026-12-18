@@ -54,10 +54,9 @@ export async function sjekkEksistensOgTilgang({
       body: JSON.stringify({ ident }),
     });
 
-    logger.info(
-      `Bruker med ident ${ident.substring(0, 6)} ***** slått opp med status ${response.status}`,
-      { traceId: navCallId },
-    );
+    logger.info(`Bruker slått opp med status ${response.status}`, {
+      traceId: navCallId,
+    });
 
     if (response.status === 404) {
       return {
