@@ -19,8 +19,10 @@ import { lagreSøkeinfoPåSession } from "./søkeinfoSession.server";
  */
 export async function action({ request }: ActionFunctionArgs) {
   const origin = request.headers.get("origin");
-  if (env.WATSON_SAK_URL && origin && origin !== env.WATSON_SAK_URL) {
-    logger.warn("Avvist forespørsel fra ukjent opprinnelse", { origin });
+  if (env.WATSON_SAK_URL && origin !== env.WATSON_SAK_URL) {
+    logger.warn("Avvist forespørsel fra ukjent eller manglende opprinnelse", {
+      origin,
+    });
     return redirectDocument(RouteConfig.INDEX);
   }
 
